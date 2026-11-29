@@ -1713,13 +1713,13 @@
   function init() {
     root.lang = T('lang', 'en');
     document.title = T('newTab', 'New Tab');
-    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+    // data-i18n names the text for placeholder, title and aria-label; data-i18n-label gives aria-label its own.
+    document.querySelectorAll('[data-i18n], [data-i18n-label]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n'),
+        lk = el.getAttribute('data-i18n-label') || k;
       ['placeholder', 'title', 'aria-label'].forEach(function (a) {
-        if (el.hasAttribute(a))
-          el.setAttribute(
-            a,
-            T(el.getAttribute('data-i18n') + (a === 'aria-label' && el.id === 'q' ? 'Label' : ''), el.getAttribute(a))
-          );
+        var key = a === 'aria-label' ? lk : k;
+        if (key && el.hasAttribute(a)) el.setAttribute(a, T(key, el.getAttribute(a)));
       });
     });
     applyTheme();

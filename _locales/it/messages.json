@@ -185,14 +185,14 @@
   "searchInHistory": {
     "message": "Cerca “$1” nella cronologia di Chrome"
   },
+  "searchLabel": {
+    "message": "Cerca"
+  },
   "searchLinkedIn": {
     "message": "Cerca su LinkedIn"
   },
   "searchPlaceholder": {
     "message": "Cerca su Google o digita un URL"
-  },
-  "searchPlaceholderLabel": {
-    "message": "Cerca"
   },
   "searchX": {
     "message": "Cerca su X"
