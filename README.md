@@ -32,7 +32,7 @@ A new way to use your browser. Organize links, run commands, weigh almost nothin
 - **Slash commands.** Ask Claude or ChatGPT, search YouTube or X, start a Google Meet, jump to an open tab or find a local dev server.
 - **One search bar.** Google suggestions, open tabs, your links and your history in one list.
 - **Tidy links.** Tabs, folders, inline editing and drag and drop.
-- **Time at a glance.** A large clock, world times and live exchange rates.
+- **Clocks and rates.** A large clock, three world times and live exchange rates.
 - **Google account switcher.** Pick which account your Google links open in.
 - **Built for power users.** Plain HTML, CSS and JavaScript. No frameworks, no tracking.
 
@@ -151,7 +151,7 @@ About 0.2 MB of memory above an empty tab, and the same idle CPU. Nothing runs i
 
 - [ ] More commands and features
 - [ ] Personalize commands
-- [ ] Choose your own world clocks and currencies
+- [ ] Change world clocks and currencies inside Atrium, without editing code
 - [ ] Import and export links
 - [ ] Chrome Web Store release
 
