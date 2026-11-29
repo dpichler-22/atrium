@@ -14,6 +14,7 @@ A new way to use your browser. Organize links, run commands, weigh almost nothin
 <br>
 <img alt="Manifest V3" src="https://img.shields.io/badge/Manifest-V3-27272a?style=flat-square">
 <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-27272a?style=flat-square">
+<img alt="Languages: English and Italian" src="https://img.shields.io/badge/languages-EN_%7C_IT-27272a?style=flat-square">
 <img alt="Memory" src="https://img.shields.io/badge/memory-~0.2_MB-27272a?style=flat-square">
 <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-27272a?style=flat-square"></a>
 
@@ -46,7 +47,7 @@ A new way to use your browser. Organize links, run commands, weigh almost nothin
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked**, select the `atrium` folder, and open a new tab.
 
-Tested in Chrome on macOS. It should also work in Edge, Brave and other Chromium browsers. Atrium is in English, or Italian when your browser is set to Italian.
+Tested in Chrome on macOS. It should also work in Edge, Brave and other Chromium browsers.
 
 For the look in the screenshots, turn on vertical tabs in Chrome: **Settings → Appearance → Tab strip position → Side**.
 
