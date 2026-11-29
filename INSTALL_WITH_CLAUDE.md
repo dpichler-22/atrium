@@ -61,7 +61,14 @@ The user has to do this part by hand, because browsers don't let tools load exte
    2. Click **Load unpacked** and select the Atrium folder. The path is on the clipboard.
    3. Open a new tab. If Chrome asks whether to keep the new tab change, choose **Keep it**.
 
-### 5. Confirm
+### 5. Offer vertical tabs (optional)
+
+Atrium is designed to sit next to vertical tabs. Ask the user if they want them. If not, skip this step.
+
+1. Open `chrome://settings/appearance` (macOS: `open -a "Google Chrome" "chrome://settings/appearance"`).
+2. Tell the user to set **Tab strip position** to **Side**. They can collapse the sidebar so only icons show.
+
+### 6. Confirm
 
 Ask the user to press <kbd>/</kbd> on the new tab and check that the command menu appears.
 

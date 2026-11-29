@@ -48,6 +48,8 @@ A new way to use your browser. Organize links, run commands, weigh almost nothin
 
 Tested in Chrome on macOS. It should also work in Edge, Brave and other Chromium browsers.
 
+For the look in the screenshots, turn on vertical tabs in Chrome: **Settings → Appearance → Tab strip position → Side**.
+
 > <img src="docs/icons/important.svg" width="16" height="16" align="absmiddle" alt=""> **Important**<br>
 > The browser runs Atrium from that folder, so keep it somewhere permanent.
 
