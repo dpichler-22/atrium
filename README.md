@@ -46,7 +46,7 @@ A new way to use your browser. Organize links, run commands, weigh almost nothin
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked**, select the `atrium` folder, and open a new tab.
 
-Tested in Chrome on macOS. It should also work in Edge, Brave and other Chromium browsers.
+Tested in Chrome on macOS. It should also work in Edge, Brave and other Chromium browsers. Atrium is in English, or Italian when your browser is set to Italian.
 
 For the look in the screenshots, turn on vertical tabs in Chrome: **Settings → Appearance → Tab strip position → Side**.
 

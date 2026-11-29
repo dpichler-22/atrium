@@ -23,6 +23,10 @@ Thanks for helping. Atrium is small on purpose, and these rules keep it that way
 - [ ] If you add a permission or a network call, update the Privacy and Permissions tables in the README.
 - [ ] Add a line to `CHANGELOG.md` under an `Unreleased` heading.
 
+## Translations
+
+English is written in the code, wrapped in `T('key', 'English text')`. Other languages live in `_locales/<language>/messages.json` with the same keys, and the browser picks the one that matches its language. To add a language, copy `_locales/it` to your language code and translate each `message`.
+
 ## Reporting bugs and ideas
 
 Use the [issue templates](https://github.com/dpichler-22/atrium/issues/new/choose). For security problems, see [SECURITY.md](SECURITY.md).

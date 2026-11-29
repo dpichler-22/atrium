@@ -17,6 +17,7 @@
           class="icon-btn"
           id="appsBtn"
           type="button"
+          data-i18n="googleApps"
           aria-label="Google apps"
           title="Google apps"
           aria-expanded="false"
@@ -33,6 +34,7 @@
           class="icon-btn acct-btn"
           id="acctBtn"
           type="button"
+          data-i18n="googleAccount"
           aria-label="Google account"
           aria-expanded="false"
         ></button>
@@ -66,20 +68,22 @@
           ></span>
           <input
             id="q"
+            data-i18n="searchPlaceholder"
             placeholder="Search Google or type a URL"
             spellcheck="false"
             role="combobox"
             aria-expanded="false"
             aria-controls="suggest"
             aria-autocomplete="list"
+            data-i18n-label="searchLabel"
             aria-label="Search"
           />
-          <kbd>/</kbd>
+          <kbd id="slashKey" data-i18n="showCommands" title="Show commands">/</kbd>
         </label>
         <div class="suggest" id="suggest" role="listbox" hidden></div>
       </form>
 
-      <section class="panel" aria-label="Bookmarks">
+      <section class="panel" data-i18n="bookmarksPanel" aria-label="Bookmarks">
         <nav class="tabs" id="tabs" role="tablist"></nav>
         <div class="crumbs" id="crumbs" hidden></div>
         <div class="links" id="links"></div>
@@ -87,11 +91,12 @@
     </main>
 
     <footer class="bottom">
-      <button class="icon-btn" id="themeBtn" type="button" aria-label="Theme" title="Theme"></button>
+      <button class="icon-btn" id="themeBtn" type="button" data-i18n="theme" aria-label="Theme" title="Theme"></button>
       <button
         class="icon-btn"
         id="editBtn"
         type="button"
+        data-i18n="editLinks"
         aria-label="Edit links"
         title="Edit links"
         aria-pressed="false"

@@ -64,12 +64,12 @@ The user has to do this part by hand, because browsers don't let tools load exte
    2. Click **Load unpacked** and select the Atrium folder. The path is on the clipboard.
    3. Open a new tab. If Chrome asks whether to keep the new tab change, choose **Keep it**.
 
-### 5. Offer vertical tabs (optional)
+### 5. Tidy up Chrome (optional)
 
-Atrium is designed to sit next to vertical tabs. Ask the user if they want them. If not, skip this step.
+Atrium is designed for a clean window. Ask the user about each change below and skip any they don't want. Both are on `chrome://settings/appearance` (macOS: `open -a "Google Chrome" "chrome://settings/appearance"`).
 
-1. Open `chrome://settings/appearance` (macOS: `open -a "Google Chrome" "chrome://settings/appearance"`).
-2. Tell the user to set **Tab strip position** to **Side**. They can collapse the sidebar so only icons show.
+1. **Vertical tabs:** set **Tab strip position** to **Side**. They can collapse the sidebar so only icons show.
+2. **Hide the bookmarks bar:** turn off **Show bookmarks bar**. <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd> (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd> on Windows and Linux) brings it back at any time.
 
 ### 6. Confirm
 
