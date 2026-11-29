@@ -32,14 +32,17 @@ If `git` isn't available, download `atrium-<version>.zip` from the latest releas
 
 ### 3. Offer to personalize (optional)
 
-Ask the user if they want to change any of these. Skip any they don't care about.
+Ask these two questions first. If the user doesn't answer one, keep the default.
 
-| Setting                 | Where                                                                                  |
-| ----------------------- | -------------------------------------------------------------------------------------- |
-| World clocks (3 cities) | `newtab.html`, the block marked `Customize`. Use IANA time zones such as `Asia/Tokyo`. |
-| Currencies              | `initRates()` in `app.js` and the labels in `newtab.html`                              |
-| Starter links           | `DEFAULTS` in `app.js`                                                                 |
-| Slash commands          | `CMDS` in `app.js`                                                                     |
+1. **World clocks:** "Which 3 cities do you want clocks for? The default is Dubai, Roma and New York." Suggest the user's own time zone as one of them. Edit the block marked `Customize` in `newtab.html`, using IANA time zones such as `Asia/Tokyo`.
+2. **Currencies:** "Which exchange rates do you want? The default is EUR → USD and EUR → AED." Edit `initRates()` in `app.js` and the labels in `newtab.html`.
+
+Then ask if they want to change anything else:
+
+| Setting        | Where                  |
+| -------------- | ---------------------- |
+| Starter links  | `DEFAULTS` in `app.js` |
+| Slash commands | `CMDS` in `app.js`     |
 
 Rules for edits:
 
@@ -61,7 +64,14 @@ The user has to do this part by hand, because browsers don't let tools load exte
    2. Click **Load unpacked** and select the Atrium folder. The path is on the clipboard.
    3. Open a new tab. If Chrome asks whether to keep the new tab change, choose **Keep it**.
 
-### 5. Confirm
+### 5. Offer vertical tabs (optional)
+
+Atrium is designed to sit next to vertical tabs. Ask the user if they want them. If not, skip this step.
+
+1. Open `chrome://settings/appearance` (macOS: `open -a "Google Chrome" "chrome://settings/appearance"`).
+2. Tell the user to set **Tab strip position** to **Side**. They can collapse the sidebar so only icons show.
+
+### 6. Confirm
 
 Ask the user to press <kbd>/</kbd> on the new tab and check that the command menu appears.
 

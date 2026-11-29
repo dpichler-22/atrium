@@ -106,9 +106,15 @@
     .forEach(function (h) {
       LOCAL[h] = 1;
     });
-  function favUrl(url) {
-    var u = new URL(url);
-    return 'https://www.google.com/s2/favicons?domain_url=' + encodeURIComponent(u.origin + u.pathname) + '&sz=64';
+  // Google often has no icon for a deep page or a subdomain (mail.proton.me/u/1/inbox, app.gohighlevel.com),
+  // so a failed icon retries the site, then the main domain (proton.me), before the letter.
+  function favUrl(url, step) {
+    var u = new URL(url),
+      s = 'https://www.google.com/s2/favicons?sz=64&';
+    if (!step) return s + 'domain_url=' + encodeURIComponent(u.origin + u.pathname);
+    if (step === 1) return s + 'domain=' + u.hostname;
+    var p = u.hostname.split('.');
+    return p.length > 2 ? s + 'domain=' + p.slice(-2).join('.') : '';
   }
   function mono(name) {
     return (
@@ -130,14 +136,38 @@
       esc(src || favUrl(url)) +
       '" alt="" draggable="false" loading="lazy" data-name="' +
       esc(name || h) +
-      '">'
+      '"' +
+      (src ? '' : ' data-url="' + esc(url) + '"') +
+      '>'
     );
+  }
+  function favMiss(t) {
+    var url = t.getAttribute('data-url'),
+      step = +(t.getAttribute('data-step') || 0) + 1,
+      next = '';
+    try {
+      next = url && step < 3 ? favUrl(url, step) : '';
+      if (step === 1 && next && new URL(url).pathname.length <= 1) next = favUrl(url, (step = 2));
+    } catch (err) {}
+    if (next) {
+      t.setAttribute('data-step', step);
+      t.src = next;
+    } else t.outerHTML = mono(t.getAttribute('data-name'));
   }
   document.addEventListener(
     'error',
     function (e) {
       var t = e.target;
-      if (t.tagName === 'IMG' && t.hasAttribute('data-name')) t.outerHTML = mono(t.getAttribute('data-name'));
+      if (t.tagName === 'IMG' && t.hasAttribute('data-name')) favMiss(t);
+    },
+    true
+  );
+  // Google answers an unknown site with a 16px grey globe instead of an error: treat it as a miss.
+  document.addEventListener(
+    'load',
+    function (e) {
+      var t = e.target;
+      if (t.tagName === 'IMG' && t.hasAttribute('data-url') && t.naturalWidth <= 16) favMiss(t);
     },
     true
   );

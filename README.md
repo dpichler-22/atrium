@@ -48,6 +48,8 @@ A new way to use your browser. Organize links, run commands, weigh almost nothin
 
 Tested in Chrome on macOS. It should also work in Edge, Brave and other Chromium browsers.
 
+For the look in the screenshots, turn on vertical tabs in Chrome: **Settings → Appearance → Tab strip position → Side**.
+
 > <img src="docs/icons/important.svg" width="16" height="16" align="absmiddle" alt=""> **Important**<br>
 > The browser runs Atrium from that folder, so keep it somewhere permanent.
 
@@ -96,12 +98,12 @@ Some settings are set in the code for now. Each one is marked in the files:
 
 <div align="center">
 
-| Setting        | Where                             |
-| -------------- | --------------------------------- |
-| World clocks   | `newtab.html`, marked `Customize` |
-| Currencies     | `initRates()` in `app.js`         |
-| Starter links  | `DEFAULTS` in `app.js`            |
-| Slash commands | `CMDS` in `app.js`                |
+| Setting        | Default                                   | Where                             |
+| -------------- | ----------------------------------------- | --------------------------------- |
+| World clocks   | Dubai, Roma, New York                     | `newtab.html`, marked `Customize` |
+| Currencies     | EUR → USD, EUR → AED                      | `initRates()` in `app.js`         |
+| Starter links  | Daily, Dev, AI, Create, Read              | `DEFAULTS` in `app.js`            |
+| Slash commands | The 12 listed under [Commands](#commands) | `CMDS` in `app.js`                |
 
 </div>
 
