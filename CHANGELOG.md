@@ -2,6 +2,12 @@
 
 All notable changes to Atrium are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- Link icons no longer show Google's grey globe for deep pages and subdomains (like `mail.proton.me/u/1/inbox`). Atrium now tries the page, then the site, then the main domain, before falling back to a letter.
+
 ## [1.3.0] - 2026-10-19
 
 The first public release.
