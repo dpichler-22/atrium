@@ -98,12 +98,12 @@ Some settings are set in the code for now. Each one is marked in the files:
 
 <div align="center">
 
-| Setting        | Where                             |
-| -------------- | --------------------------------- |
-| World clocks   | `newtab.html`, marked `Customize` |
-| Currencies     | `initRates()` in `app.js`         |
-| Starter links  | `DEFAULTS` in `app.js`            |
-| Slash commands | `CMDS` in `app.js`                |
+| Setting        | Default                                   | Where                             |
+| -------------- | ----------------------------------------- | --------------------------------- |
+| World clocks   | Dubai, Roma, New York                     | `newtab.html`, marked `Customize` |
+| Currencies     | EUR → USD, EUR → AED                      | `initRates()` in `app.js`         |
+| Starter links  | Daily, Dev, AI, Create, Read              | `DEFAULTS` in `app.js`            |
+| Slash commands | The 12 listed under [Commands](#commands) | `CMDS` in `app.js`                |
 
 </div>
 

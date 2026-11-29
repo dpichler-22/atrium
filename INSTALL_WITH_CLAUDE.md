@@ -32,14 +32,17 @@ If `git` isn't available, download `atrium-<version>.zip` from the latest releas
 
 ### 3. Offer to personalize (optional)
 
-Ask the user if they want to change any of these. Skip any they don't care about.
+Ask these two questions first. If the user doesn't answer one, keep the default.
 
-| Setting                 | Where                                                                                  |
-| ----------------------- | -------------------------------------------------------------------------------------- |
-| World clocks (3 cities) | `newtab.html`, the block marked `Customize`. Use IANA time zones such as `Asia/Tokyo`. |
-| Currencies              | `initRates()` in `app.js` and the labels in `newtab.html`                              |
-| Starter links           | `DEFAULTS` in `app.js`                                                                 |
-| Slash commands          | `CMDS` in `app.js`                                                                     |
+1. **World clocks:** "Which 3 cities do you want clocks for? The default is Dubai, Roma and New York." Suggest the user's own time zone as one of them. Edit the block marked `Customize` in `newtab.html`, using IANA time zones such as `Asia/Tokyo`.
+2. **Currencies:** "Which exchange rates do you want? The default is EUR → USD and EUR → AED." Edit `initRates()` in `app.js` and the labels in `newtab.html`.
+
+Then ask if they want to change anything else:
+
+| Setting        | Where                  |
+| -------------- | ---------------------- |
+| Starter links  | `DEFAULTS` in `app.js` |
+| Slash commands | `CMDS` in `app.js`     |
 
 Rules for edits:
 
