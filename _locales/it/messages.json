@@ -1,0 +1,236 @@
+{
+  "accountsError": {
+    "message": "Impossibile caricare i tuoi account Google."
+  },
+  "accountsNeedExtension": {
+    "message": "I tuoi account Google appaiono nell’estensione installata."
+  },
+  "add": {
+    "message": "Aggiungi"
+  },
+  "addAccount": {
+    "message": "Aggiungi account"
+  },
+  "addLink": {
+    "message": "Aggiungi link"
+  },
+  "addTab": {
+    "message": "Aggiungi scheda"
+  },
+  "address": {
+    "message": "Indirizzo"
+  },
+  "askChatGPT": {
+    "message": "Chiedi a ChatGPT"
+  },
+  "askClaude": {
+    "message": "Chiedi a Claude"
+  },
+  "askGemini": {
+    "message": "Chiedi a Gemini · il prompt viene copiato, incollalo con ⌘V"
+  },
+  "back": {
+    "message": "Indietro"
+  },
+  "bookmarks": {
+    "message": "Link"
+  },
+  "bookmarksPanel": {
+    "message": "Link"
+  },
+  "cancel": {
+    "message": "Annulla"
+  },
+  "checkingPorts": {
+    "message": "Controllo le porte locali…"
+  },
+  "commands": {
+    "message": "Comandi"
+  },
+  "confirmDeleteTab": {
+    "message": "Clicca di nuovo × per eliminare \"$1\""
+  },
+  "copiesLink": {
+    "message": "Copia il link"
+  },
+  "create": {
+    "message": "Crea"
+  },
+  "deleteTab": {
+    "message": "Elimina scheda"
+  },
+  "description": {
+    "message": "Una nuova scheda tranquilla: orologio, orari del mondo, ricerca con comandi e i tuoi link."
+  },
+  "docs": {
+    "message": "Documenti"
+  },
+  "editLinks": {
+    "message": "Modifica link"
+  },
+  "empty": {
+    "message": "Vuota. Usa la matita per aggiungere link."
+  },
+  "findTab": {
+    "message": "Trova una scheda aperta"
+  },
+  "folderName": {
+    "message": "Nome cartella"
+  },
+  "googleAccount": {
+    "message": "Account Google"
+  },
+  "googleApps": {
+    "message": "App Google"
+  },
+  "googleImages": {
+    "message": "Google Immagini"
+  },
+  "history": {
+    "message": "Cronologia"
+  },
+  "images": {
+    "message": "Immagini"
+  },
+  "join": {
+    "message": "Partecipa a $1"
+  },
+  "keepOneTab": {
+    "message": "Tieni almeno una scheda"
+  },
+  "lang": {
+    "message": "it"
+  },
+  "linksOpenAs": {
+    "message": "I link Google si aprono come $1"
+  },
+  "loadingAccounts": {
+    "message": "Carico i tuoi account…"
+  },
+  "manage": {
+    "message": "Gestisci"
+  },
+  "meetCopied": {
+    "message": "Link di Meet copiato"
+  },
+  "meetNow": {
+    "message": "Riunione ora"
+  },
+  "meetNowDesc": {
+    "message": "Avvia una riunione e copia il link"
+  },
+  "name": {
+    "message": "Nome"
+  },
+  "needsExtension": {
+    "message": "Funziona nell’estensione installata"
+  },
+  "newFolder": {
+    "message": "Nuova cartella"
+  },
+  "newMeeting": {
+    "message": "Nuova riunione"
+  },
+  "newTab": {
+    "message": "Nuova scheda"
+  },
+  "newTabName": {
+    "message": "Nome della nuova scheda"
+  },
+  "nothingRunning": {
+    "message": "Niente in esecuzione"
+  },
+  "open": {
+    "message": "Apri"
+  },
+  "openHistory": {
+    "message": "Apri la cronologia di Chrome"
+  },
+  "openLocalhost": {
+    "message": "Apri localhost:$1"
+  },
+  "openTabs": {
+    "message": "Schede aperte"
+  },
+  "pasteMeeting": {
+    "message": "Incolla un codice o un link della riunione"
+  },
+  "photos": {
+    "message": "Foto"
+  },
+  "ports": {
+    "message": "Porte"
+  },
+  "portsDesc": {
+    "message": "Server locali su localhost"
+  },
+  "promptCopied": {
+    "message": "Prompt copiato. Incollalo con ⌘V"
+  },
+  "remove": {
+    "message": "Rimuovi"
+  },
+  "running": {
+    "message": "Attivi"
+  },
+  "sampleRates": {
+    "message": "Cambi di esempio. I cambi reali si caricano nell’estensione."
+  },
+  "searchDrive": {
+    "message": "Cerca su Google Drive"
+  },
+  "searchHistory": {
+    "message": "Cerca nella cronologia"
+  },
+  "searchInHistory": {
+    "message": "Cerca “$1” nella cronologia di Chrome"
+  },
+  "searchLinkedIn": {
+    "message": "Cerca su LinkedIn"
+  },
+  "searchPlaceholder": {
+    "message": "Cerca su Google o digita un URL"
+  },
+  "searchPlaceholderLabel": {
+    "message": "Cerca"
+  },
+  "searchX": {
+    "message": "Cerca su X"
+  },
+  "searchYouTube": {
+    "message": "Cerca su YouTube"
+  },
+  "sheets": {
+    "message": "Fogli"
+  },
+  "signedOut": {
+    "message": "Disconnesso"
+  },
+  "slides": {
+    "message": "Presentazioni"
+  },
+  "startingMeeting": {
+    "message": "Avvio la riunione…"
+  },
+  "suggestions": {
+    "message": "Suggerimenti"
+  },
+  "switchTo": {
+    "message": "Vai"
+  },
+  "tabs": {
+    "message": "Schede"
+  },
+  "theme": {
+    "message": "Tema"
+  },
+  "today": {
+    "message": "Oggi"
+  },
+  "typePort": {
+    "message": "Scrivi un numero di porta per aprirla"
+  },
+  "yesterday": {
+    "message": "Ieri"
+  }
+}

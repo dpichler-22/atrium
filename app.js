@@ -19,6 +19,13 @@
   var hasTabs = isExt && !!chrome.tabs;
   var hasHistory = isExt && !!chrome.history;
 
+  // Interface text: English is written here; other languages live in _locales/<lang>/messages.json
+  // with the same keys, and Chrome picks the one that matches its own language.
+  function T(key, en, sub) {
+    var m = isExt && chrome.i18n ? chrome.i18n.getMessage(key, sub) : '';
+    return m || (sub == null ? en : en.replace('$1', sub));
+  }
+
   try {
     localStorage.removeItem('atrium.recent');
   } catch (e) {} // searches are never stored
@@ -249,7 +256,7 @@
     if (!isExt) {
       if (!c) {
         showRates({ usd: 1.119, aed: 4.11 });
-        $('rates').title = 'Sample rates. Live rates load in the extension.';
+        $('rates').title = T('sampleRates', 'Sample rates. Live rates load in the extension.');
       }
       return;
     }
@@ -269,55 +276,67 @@
 
   // ---------- slash commands ----------
   var CMDS = [
-    { k: 'claude', n: 'Claude', d: 'Ask Claude', u: 'https://claude.ai/new?q=', home: 'https://claude.ai/new' },
-    { k: 'gpt', n: 'ChatGPT', d: 'Ask ChatGPT', u: 'https://chatgpt.com/?q=', home: 'https://chatgpt.com' },
+    {
+      k: 'claude',
+      n: 'Claude',
+      d: T('askClaude', 'Ask Claude'),
+      u: 'https://claude.ai/new?q=',
+      home: 'https://claude.ai/new'
+    },
+    {
+      k: 'gpt',
+      n: 'ChatGPT',
+      d: T('askChatGPT', 'Ask ChatGPT'),
+      u: 'https://chatgpt.com/?q=',
+      home: 'https://chatgpt.com'
+    },
     {
       k: 'gemini',
       n: 'Gemini',
-      d: 'Ask Gemini · prompt is copied, paste with ⌘V',
+      d: T('askGemini', 'Ask Gemini · prompt is copied, paste with ⌘V'),
       home: 'https://gemini.google.com/app',
       copy: true
     },
     {
       k: 'yt',
       n: 'YouTube',
-      d: 'Search YouTube',
+      d: T('searchYouTube', 'Search YouTube'),
       u: 'https://www.youtube.com/results?search_query=',
       home: 'https://www.youtube.com'
     },
-    { k: 'x', n: 'X', d: 'Search X', u: 'https://x.com/search?q=', home: 'https://x.com' },
+    { k: 'x', n: 'X', d: T('searchX', 'Search X'), u: 'https://x.com/search?q=', home: 'https://x.com' },
     {
       k: 'in',
       n: 'LinkedIn',
-      d: 'Search LinkedIn',
+      d: T('searchLinkedIn', 'Search LinkedIn'),
       u: 'https://www.linkedin.com/search/results/all/?keywords=',
       home: 'https://www.linkedin.com'
     },
     {
       k: 'drive',
       n: 'Drive',
-      d: 'Search Google Drive',
+      d: T('searchDrive', 'Search Google Drive'),
       u: 'https://drive.google.com/drive/search?q=',
       home: 'https://drive.google.com'
     },
     {
       k: 'img',
-      n: 'Images',
-      d: 'Google Images',
+      n: T('images', 'Images'),
+      d: T('googleImages', 'Google Images'),
       u: 'https://www.google.com/search?udm=2&q=',
       home: 'https://images.google.com'
     },
     {
       k: 'meetnow',
-      n: 'Meet now',
-      d: 'Start a meeting and copy the link',
+      n: T('meetNow', 'Meet now'),
+      d: T('meetNowDesc', 'Start a meeting and copy the link'),
       home: 'https://meet.google.com',
       now: true,
       ext: true
     },
-    { k: 'tab', n: 'Tabs', d: 'Find an open tab', ext: true },
-    { k: 'history', n: 'History', d: 'Search your browsing history', ext: true },
-    { k: 'ports', n: 'Ports', d: 'Local servers on localhost', ext: true }
+    { k: 'tab', n: T('tabs', 'Tabs'), d: T('findTab', 'Find an open tab'), ext: true },
+    { k: 'history', n: T('history', 'History'), d: T('searchHistory', 'Search your browsing history'), ext: true },
+    { k: 'ports', n: T('ports', 'Ports'), d: T('portsDesc', 'Local servers on localhost'), ext: true }
   ];
   function findCmd(k) {
     k = k.toLowerCase();
@@ -411,7 +430,7 @@
   }
   function portOpts(vt) {
     if (!ports || Date.now() - portsAt > 15000) scanPorts();
-    if (!ports) return [{ ic: S(I.server), name: 'Checking local ports…' }];
+    if (!ports) return [{ ic: S(I.server), name: T('checkingPorts', 'Checking local ports…') }];
     var out = ports
       .filter(function (x) {
         return !vt || String(x.p).indexOf(vt) === 0 || x.title.toLowerCase().indexOf(vt.toLowerCase()) > -1;
@@ -421,11 +440,11 @@
           return portOf(tb.url) === x.p;
         });
         return {
-          sec: 'Running',
+          sec: T('running', 'Running'),
           ic: S(I.server),
           name: '<b>:' + x.p + '</b>',
           desc: esc(x.title || 'localhost'),
-          meta: open ? 'Switch' : 'Open',
+          meta: open ? T('switchTo', 'Switch') : T('open', 'Open'),
           run: function (nt) {
             openPort(x.p, nt);
           }
@@ -440,14 +459,21 @@
       out.unshift({
         ic: S(I.globe),
         name: '<b>:' + vt + '</b>',
-        desc: 'Open localhost:' + vt,
+        desc: T('openLocalhost', 'Open localhost:$1', vt),
         meta: '↵',
         run: function (nt) {
           openPort(+vt, nt);
         }
       });
     }
-    if (!out.length) out = [{ ic: S(I.server), name: 'Nothing running', desc: 'Type a port number to open it' }];
+    if (!out.length)
+      out = [
+        {
+          ic: S(I.server),
+          name: T('nothingRunning', 'Nothing running'),
+          desc: T('typePort', 'Type a port number to open it')
+        }
+      ];
     return out;
   }
 
@@ -461,7 +487,7 @@
   function dayLabel(ms) {
     var today = new Date().setHours(0, 0, 0, 0);
     var days = Math.round((today - new Date(ms).setHours(0, 0, 0, 0)) / 864e5);
-    return days <= 0 ? 'Today' : days === 1 ? 'Yesterday' : dayFmt.format(ms);
+    return days <= 0 ? T('today', 'Today') : days === 1 ? T('yesterday', 'Yesterday') : dayFmt.format(ms);
   }
   // chrome:// pages can't be opened with a normal link, so go through the tabs API.
   function openChromeHistory(q, nt) {
@@ -475,7 +501,9 @@
     return {
       sec: 'Chrome',
       ic: S(I.history),
-      name: vt ? 'Search “' + esc(vt) + '” in Chrome history' : 'Open Chrome history',
+      name: vt
+        ? T('searchInHistory', 'Search “$1” in Chrome history', esc(vt))
+        : T('openHistory', 'Open Chrome history'),
       desc: 'chrome://history',
       meta: '↵',
       run: function (nt) {
@@ -531,7 +559,7 @@
     $('q').value = '';
     setCmd(null);
     update();
-    toast('Starting a meeting…');
+    toast(T('startingMeeting', 'Starting a meeting…'));
     chrome.tabs.create({ url: acctUrl('https://meet.google.com/new'), active: false }, function (tab) {
       var timer = setTimeout(function () {
         done(null);
@@ -549,7 +577,7 @@
         };
         if (!code) return open();
         navigator.clipboard.writeText('https://meet.google.com/' + code).then(function () {
-          toast('Meet link copied');
+          toast(T('meetCopied', 'Meet link copied'));
           setTimeout(open, 500);
         }, open);
       }
@@ -570,11 +598,11 @@
   function meetOpt(vt) {
     var ic = cmdIcon(findCmd('meetnow'));
     var code = meetCode(vt);
-    if (vt && !code) return { ic: ic, name: 'Paste a meeting code or link' };
+    if (vt && !code) return { ic: ic, name: T('pasteMeeting', 'Paste a meeting code or link') };
     return {
       ic: ic,
-      name: vt ? 'Join ' + esc(code) : 'New meeting',
-      desc: vt ? '' : 'Copies the link',
+      name: vt ? T('join', 'Join $1', esc(code)) : T('newMeeting', 'New meeting'),
+      desc: vt ? '' : T('copiesLink', 'Copies the link'),
       meta: '↵',
       run: function (nt) {
         runCmd(cmd, vt, nt);
@@ -583,7 +611,7 @@
   }
 
   // ---------- search ----------
-  var PH = 'Search Google or type a URL';
+  var PH = T('searchPlaceholder', 'Search Google or type a URL');
   var cmd = null,
     opts = [],
     sel = -1;
@@ -614,7 +642,7 @@
       };
       if (navigator.clipboard)
         navigator.clipboard.writeText(text).then(function () {
-          toast('Prompt copied. Paste it with ⌘V');
+          toast(T('promptCopied', 'Prompt copied. Paste it with ⌘V'));
           setTimeout(done, 500);
         }, done);
       else done();
@@ -681,10 +709,10 @@
   }
   function tabOpt(tb) {
     return {
-      sec: 'Open tabs',
+      sec: T('openTabs', 'Open tabs'),
       ic: fav(tb.url, tb.title),
       name: esc(tb.title || host(tb.url)),
-      meta: 'Switch',
+      meta: T('switchTo', 'Switch'),
       run: function () {
         switchTab(tb);
       }
@@ -699,7 +727,7 @@
 
     if (cmd) {
       if (cmd.ext && !hasTabs)
-        opts = [{ ic: cmdIcon(cmd), name: esc(cmd.d), desc: 'Works in the installed extension' }];
+        opts = [{ ic: cmdIcon(cmd), name: esc(cmd.d), desc: T('needsExtension', 'Works in the installed extension') }];
       else if (cmd.k === 'tab') opts = (vt ? matchTabs(vt, 8) : tabsList.slice(-8).reverse()).map(tabOpt);
       else if (cmd.k === 'ports') opts = portOpts(vt);
       else if (cmd.k === 'history') opts = historyOpts(vt);
@@ -730,7 +758,7 @@
           update();
         };
         return {
-          sec: 'Commands',
+          sec: T('commands', 'Commands'),
           ic: cmdIcon(c),
           name: '<b>/' + c.k + '</b>',
           desc: esc(c.d),
@@ -751,7 +779,7 @@
       opts.push({
         ic: S(I.globe),
         name: esc(vt),
-        meta: 'Open',
+        meta: T('open', 'Open'),
         run: function (nt) {
           go(toUrl(vt), nt);
         }
@@ -773,7 +801,7 @@
           ? esc(s.slice(0, vt.length)) + '<b>' + esc(s.slice(vt.length)) + '</b>'
           : esc(s);
       opts.push({
-        sec: 'Suggestions',
+        sec: T('suggestions', 'Suggestions'),
         ic: S(I.search),
         name: n,
         run: function (nt) {
@@ -800,7 +828,7 @@
       .forEach(function (l) {
         seen[l.u] = 1;
         opts.push({
-          sec: 'Bookmarks',
+          sec: T('bookmarks', 'Bookmarks'),
           ic: fav(l.u, l.n),
           name: esc(l.n),
           meta: esc(host(l.u)),
@@ -818,7 +846,7 @@
       .forEach(function (h) {
         seen[h.url] = 1;
         opts.push({
-          sec: 'History',
+          sec: T('history', 'History'),
           ic: fav(h.url, h.title),
           name: esc(h.title || host(h.url)),
           meta: esc(host(h.url)),
@@ -1097,7 +1125,9 @@
           on +
           '">' +
           esc(x.name) +
-          (edit && on ? '<span class="tab-x" data-deltab title="Delete tab">' + S(I.x, 11) + '</span>' : '') +
+          (edit && on
+            ? '<span class="tab-x" data-deltab title="' + T('deleteTab', 'Delete tab') + '">' + S(I.x, 11) + '</span>'
+            : '') +
           '</button>'
         );
       })
@@ -1105,8 +1135,16 @@
     if (edit)
       th +=
         adding === 'tab'
-          ? '<input class="tab-input" id="tabInput" placeholder="Name" aria-label="New tab name">'
-          : '<button type="button" class="tab-add" data-add="tab" title="Add tab">' + S(I.plus, 14) + '</button>';
+          ? '<input class="tab-input" id="tabInput" placeholder="' +
+            T('name', 'Name') +
+            '" aria-label="' +
+            T('newTabName', 'New tab name') +
+            '">'
+          : '<button type="button" class="tab-add" data-add="tab" title="' +
+            T('addTab', 'Add tab') +
+            '">' +
+            S(I.plus, 14) +
+            '</button>';
     $('tabs').innerHTML = th;
 
     // breadcrumbs
@@ -1116,7 +1154,9 @@
       var h =
         '<button type="button" class="back" data-crumb="' +
         (path.length - 1) +
-        '" aria-label="Back">' +
+        '" aria-label="' +
+        T('back', 'Back') +
+        '">' +
         S(I.left, 14) +
         '</button>' +
         '<button type="button" data-crumb="0">' +
@@ -1138,7 +1178,9 @@
 
     // links
     var del = function (i) {
-      return edit ? '<span class="del" data-del="' + i + '" title="Remove">' + S(I.x, 13) + '</span>' : '';
+      return edit
+        ? '<span class="del" data-del="' + i + '" title="' + T('remove', 'Remove') + '">' + S(I.x, 13) + '</span>'
+        : '';
     };
     var items = node().items;
     var lh = items
@@ -1176,25 +1218,44 @@
               '</a>';
       })
       .join('');
-    if (!items.length && !edit) lh = '<p class="empty">Empty. Use the pencil to add links.</p>';
+    if (!items.length && !edit) lh = '<p class="empty">' + T('empty', 'Empty. Use the pencil to add links.') + '</p>';
     if (edit) {
       if (adding === 'link') {
         lh +=
-          '<form class="add-form" id="addForm" data-kind="link"><input id="addName" placeholder="Name" aria-label="Name">' +
-          '<input id="addUrl" placeholder="example.com" aria-label="Address"><button class="pill" type="submit">Add</button>' +
-          '<button class="pill quiet" type="button" data-cancel>Cancel</button></form>';
+          '<form class="add-form" id="addForm" data-kind="link"><input id="addName" placeholder="' +
+          T('name', 'Name') +
+          '" aria-label="' +
+          T('name', 'Name') +
+          '"><input id="addUrl" placeholder="example.com" aria-label="' +
+          T('address', 'Address') +
+          '"><button class="pill" type="submit">' +
+          T('add', 'Add') +
+          '</button><button class="pill quiet" type="button" data-cancel>' +
+          T('cancel', 'Cancel') +
+          '</button></form>';
       } else if (adding === 'folder') {
         lh +=
-          '<form class="add-form" id="addForm" data-kind="folder"><input id="addName" placeholder="Folder name" aria-label="Folder name">' +
-          '<button class="pill" type="submit">Create</button><button class="pill quiet" type="button" data-cancel>Cancel</button></form>';
+          '<form class="add-form" id="addForm" data-kind="folder"><input id="addName" placeholder="' +
+          T('folderName', 'Folder name') +
+          '" aria-label="' +
+          T('folderName', 'Folder name') +
+          '"><button class="pill" type="submit">' +
+          T('create', 'Create') +
+          '</button><button class="pill quiet" type="button" data-cancel>' +
+          T('cancel', 'Cancel') +
+          '</button></form>';
       } else {
         lh +=
           '<button type="button" class="row ghost" data-add="link">' +
           S(I.plus) +
-          ' Add link</button>' +
+          ' ' +
+          T('addLink', 'Add link') +
+          '</button>' +
           '<button type="button" class="row ghost" data-add="folder">' +
           S(I.folder) +
-          ' New folder</button>';
+          ' ' +
+          T('newFolder', 'New folder') +
+          '</button>';
       }
     }
     $('links').innerHTML = lh;
@@ -1219,12 +1280,12 @@
     }
     if (t.closest('[data-deltab]')) {
       e.stopPropagation();
-      if (data.groups.length < 2) return toast('Keep at least one tab');
+      if (data.groups.length < 2) return toast(T('keepOneTab', 'Keep at least one tab'));
       if (!delArmed) {
         delArmed = setTimeout(function () {
           delArmed = null;
         }, 3000);
-        return toast('Click × again to delete "' + group().name + '"');
+        return toast(T('confirmDeleteTab', 'Click × again to delete "$1"', group().name));
       }
       clearTimeout(delArmed);
       delArmed = null;
@@ -1454,12 +1515,12 @@
   var APPS = [
     { n: 'Gmail', u: 'https://mail.google.com' },
     { n: 'Drive', u: 'https://drive.google.com' },
-    { n: 'Docs', u: 'https://docs.google.com/document', i: G + 'docs.png' },
-    { n: 'Sheets', u: 'https://docs.google.com/spreadsheets', i: G + 'sheets.png' },
-    { n: 'Slides', u: 'https://docs.google.com/presentation', i: G + 'slides.png' },
+    { n: T('docs', 'Docs'), u: 'https://docs.google.com/document', i: G + 'docs.png' },
+    { n: T('sheets', 'Sheets'), u: 'https://docs.google.com/spreadsheets', i: G + 'sheets.png' },
+    { n: T('slides', 'Slides'), u: 'https://docs.google.com/presentation', i: G + 'slides.png' },
     { n: 'Calendar', u: 'https://calendar.google.com' },
     { n: 'Meet', u: 'https://meet.google.com' },
-    { n: 'Photos', u: 'https://photos.google.com' },
+    { n: T('photos', 'Photos'), u: 'https://photos.google.com' },
     { n: 'Maps', u: 'https://maps.google.com' }
   ];
   function setApps(open) {
@@ -1524,7 +1585,7 @@
       return x.e === e;
     })[0];
     $('acctBtn').innerHTML = a || e ? face(a || { e: e }) : S(I.user, 17);
-    $('acctBtn').title = e ? 'Google account · ' + e : 'Google account';
+    $('acctBtn').title = e ? T('googleAccount', 'Google account') + ' · ' + e : T('googleAccount', 'Google account');
   }
   function renderAcctMenu(state) {
     var cur = chosenEmail();
@@ -1543,7 +1604,7 @@
           (a.n ? '<small>' + esc(a.e) + '</small>' : '') +
           '</span>' +
           (a.out
-            ? '<span class="tag">Signed out</span>'
+            ? '<span class="tag">' + T('signedOut', 'Signed out') + '</span>'
             : a.e === cur
               ? '<span class="tick">' + S(I.check, 14) + '</span>'
               : '') +
@@ -1555,19 +1616,23 @@
       html =
         '<p class="acct-note">' +
         (state === 'loading'
-          ? 'Loading your accounts…'
+          ? T('loadingAccounts', 'Loading your accounts…')
           : isExt
-            ? 'Couldn’t load your Google accounts.' + (acctErr ? ' <span class="code">' + esc(acctErr) + '</span>' : '')
-            : 'Your Google accounts show up in the installed extension.') +
+            ? T('accountsError', 'Couldn’t load your Google accounts.') +
+              (acctErr ? ' <span class="code">' + esc(acctErr) + '</span>' : '')
+            : T('accountsNeedExtension', 'Your Google accounts show up in the installed extension.')) +
         '</p>';
     }
     html +=
       '<div class="acct-foot"><a href="https://accounts.google.com/AddSession">' +
       S(I.plus, 13) +
-      'Add account</a>' +
+      T('addAccount', 'Add account') +
+      '</a>' +
       '<a href="' +
       esc(acctUrl('https://myaccount.google.com/')) +
-      '">Manage</a></div>';
+      '">' +
+      T('manage', 'Manage') +
+      '</a></div>';
     $('acctMenu').innerHTML = html;
   }
   function fetchAccts() {
@@ -1624,7 +1689,7 @@
     renderAvatar();
     renderPanel();
     setAcct(false);
-    toast('Google links open as ' + email);
+    toast(T('linksOpenAs', 'Google links open as $1', email));
   }
   function initAccount() {
     renderAvatar();
@@ -1646,6 +1711,17 @@
 
   // ---------- boot ----------
   function init() {
+    root.lang = T('lang', 'en');
+    document.title = T('newTab', 'New Tab');
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      ['placeholder', 'title', 'aria-label'].forEach(function (a) {
+        if (el.hasAttribute(a))
+          el.setAttribute(
+            a,
+            T(el.getAttribute('data-i18n') + (a === 'aria-label' && el.id === 'q' ? 'Label' : ''), el.getAttribute(a))
+          );
+      });
+    });
     applyTheme();
     $('themeBtn').addEventListener('click', function () {
       dark = !dark;

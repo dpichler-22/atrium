@@ -4,6 +4,10 @@ All notable changes to Atrium are listed here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+### Added
+
+- Italian interface. Atrium follows the browser's language and falls back to English.
+
 ### Fixed
 
 - Link icons no longer show Google's grey globe for deep pages and subdomains (like `mail.proton.me/u/1/inbox`). Atrium now tries the page, then the site, then the main domain, before falling back to a letter.
