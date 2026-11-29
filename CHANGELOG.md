@@ -7,6 +7,7 @@ All notable changes to Atrium are listed here. The format follows [Keep a Change
 ### Added
 
 - Italian interface. Atrium follows the browser's language and falls back to English.
+- Click the <kbd>/</kbd> in the search bar to see the commands. New users get a one-time tip about it.
 
 ### Fixed
 

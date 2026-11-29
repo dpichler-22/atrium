@@ -1787,6 +1787,17 @@
         if (edit && !typing) setEdit(false);
       }
     });
+    // The / in the search bar opens the command list, and new users get a one-time tip about it.
+    $('slashKey').addEventListener('mousedown', function (e) {
+      e.preventDefault();
+      q.focus();
+      q.value = '/';
+      onInput();
+    });
+    if (!load('atrium.tip', 0)) {
+      save('atrium.tip', 1);
+      toast(T('slashTip', 'Tip: type / for commands'));
+    }
     document.addEventListener('visibilitychange', schedule);
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden) syncFromStorage(localStorage.getItem(DATA_KEY));

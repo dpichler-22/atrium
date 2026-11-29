@@ -203,8 +203,14 @@
   "sheets": {
     "message": "Fogli"
   },
+  "showCommands": {
+    "message": "Mostra i comandi"
+  },
   "signedOut": {
     "message": "Disconnesso"
+  },
+  "slashTip": {
+    "message": "Suggerimento: scrivi / per i comandi"
   },
   "slides": {
     "message": "Presentazioni"
